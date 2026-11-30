@@ -384,6 +384,9 @@ function showTab(slug) {
 
 function applyOrder(tbody, order) {
   if (!order) return;
+  // Таблицы с категориями (перчатки / кардиган / рубашки...) сортируются внутри категории при
+  // отрисовке; общий порядок по сохранённым id перекидывал бы строки в чужие категории.
+  if (tbody.querySelector('tr.wb-category-row')) return;
   var rows = {};
   Array.prototype.forEach.call(tbody.children, function(tr) { rows[tr.dataset.id] = tr; });
   order.forEach(function(id) {
